@@ -1,0 +1,12 @@
+/Users/abhayrajsingh/Documents/Antigravity/cubesolver/cube_core/target/wasm32-unknown-unknown/debug/deps/serde-4c7dfaf91717cfdf.d: /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/abhayrajsingh/Documents/Antigravity/cubesolver/cube_core/target/wasm32-unknown-unknown/debug/build/serde-f391b404a9ababb7/out/private.rs
+
+/Users/abhayrajsingh/Documents/Antigravity/cubesolver/cube_core/target/wasm32-unknown-unknown/debug/deps/libserde-4c7dfaf91717cfdf.rmeta: /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/abhayrajsingh/Documents/Antigravity/cubesolver/cube_core/target/wasm32-unknown-unknown/debug/build/serde-f391b404a9ababb7/out/private.rs
+
+/Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/Users/abhayrajsingh/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/Users/abhayrajsingh/Documents/Antigravity/cubesolver/cube_core/target/wasm32-unknown-unknown/debug/build/serde-f391b404a9ababb7/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/abhayrajsingh/Documents/Antigravity/cubesolver/cube_core/target/wasm32-unknown-unknown/debug/build/serde-f391b404a9ababb7/out

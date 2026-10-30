@@ -1,0 +1,15 @@
+{
+  "name": "cube_core",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "cube_core_bg.wasm",
+    "cube_core.js",
+    "cube_core.d.ts"
+  ],
+  "main": "cube_core.js",
+  "types": "cube_core.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
