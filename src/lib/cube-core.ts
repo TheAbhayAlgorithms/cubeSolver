@@ -1094,7 +1094,7 @@ export function solveCube(faceletString: string): SolveResult {
   const p1Path = new Int32Array(30);
   const p2Path = new Int32Array(30);
   let bestMoves: number[] | null = null;
-  let maxAllowedTotal = 24;
+  const maxAllowedTotal = 24;
 
   const searchPhase2 = (
     cp: number,
@@ -1237,15 +1237,15 @@ export function solveCube(faceletString: string): SolveResult {
 // ============================================================================
 
 export function generateScramble(numMoves = 20, seed?: number): ScrambleResult {
-  let state = BigInt(seed !== undefined ? Math.floor(seed) : Date.now());
-  if (state === 0n) state = 0x853c49e6748fea9bn;
-  const mask64 = 0xffffffffffffffffn;
+  let state = (seed !== undefined ? Math.floor(seed) : Date.now()) >>> 0;
+  if (state === 0) state = 0x9e3779b9;
 
   const nextUsize = (max: number): number => {
-    state ^= (state << 13n) & mask64;
-    state ^= state >> 7n;
-    state ^= (state << 17n) & mask64;
-    return Number(state % BigInt(max));
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    state = state >>> 0;
+    return state % max;
   };
 
   const chosenMoves: number[] = [];

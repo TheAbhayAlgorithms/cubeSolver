@@ -34,7 +34,7 @@ export default function Header({
               AGY // CUBE
             </span>
             <span className="text-[10px] font-mono tracking-widest text-neutral-400 border border-neutral-800 px-1.5 py-0.5 rounded">
-              WASM
+              NEXT.JS
             </span>
           </div>
 
@@ -75,7 +75,7 @@ export default function Header({
               }`}
             />
             <span className="hidden lg:inline text-neutral-400">
-              {isWasmReady ? 'Rust Core Ready' : 'Loading WASM...'}
+              {isWasmReady ? 'Solver Ready' : 'Initializing...'}
             </span>
           </div>
         </div>

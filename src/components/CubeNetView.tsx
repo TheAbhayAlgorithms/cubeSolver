@@ -178,7 +178,7 @@ export default function CubeNetView({
           )
         ) : (
           <div className="p-3 rounded border border-neutral-800 bg-neutral-950 text-xs font-mono text-neutral-400">
-            Validating state in WASM...
+            Validating state...
           </div>
         )}
       </div>
@@ -282,7 +282,7 @@ export default function CubeNetView({
               className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-neutral-800 hover:border-neutral-700 bg-neutral-950 text-neutral-300 hover:text-neutral-100 text-xs font-mono transition"
             >
               <Shuffle className="w-3.5 h-3.5" />
-              <span>WASM Scramble</span>
+              <span>Random Scramble</span>
             </button>
           </div>
 

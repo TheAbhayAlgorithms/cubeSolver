@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { getWasmCore, ColorSample } from '@/lib/wasm';
-import { FACES_GUIDE, COLOR_MAP, COLOR_NAMES, FaceCode, DEMO_PRESETS } from '@/lib/cube';
+import { FACES_GUIDE, COLOR_MAP, COLOR_NAMES, FaceCode, DEMO_PRESETS, kociembaToCapturedFaces } from '@/lib/cube';
 import {
   Camera,
   Upload,
@@ -155,9 +155,9 @@ export default function CaptureView({
     }
   };
 
-  // Run K-Means Clustering across all 54 samples via WASM
+  // Run K-Means Clustering across all 54 samples
   const processAllFaces = async (allSamples: ColorSample[][]) => {
-    setProcessingStatus('Running CIE-Lab K-Means clustering (K=6) in WASM...');
+    setProcessingStatus('Running CIE-Lab K-Means clustering (K=6)...');
     try {
       const wasm = await getWasmCore();
 
@@ -226,7 +226,6 @@ export default function CaptureView({
 
   // Quick Demo Simulator (loads pre-sampled face colors for immediate testing)
   const handleLoadDemoCapture = (presetKociemba: string) => {
-    const { kociembaToCapturedFaces } = require('@/lib/cube');
     const faces = kociembaToCapturedFaces(presetKociemba);
 
     // Generate mock ColorSamples from authentic face colors

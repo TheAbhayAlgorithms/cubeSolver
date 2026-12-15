@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AGY // Rubik's Cube Solver (Rust + WASM)",
+  title: "AGY // Rubik's Cube Solver (Next.js)",
   description:
-    "High-performance, minimalist client-side Rubik's Cube solver powered by Rust, WebAssembly, and Kociemba's Two-Phase algorithm.",
+    "High-performance, minimalist client-side Rubik's Cube solver powered by Next.js, TypeScript, and Kociemba's Two-Phase algorithm.",
 };
 
 export default function RootLayout({

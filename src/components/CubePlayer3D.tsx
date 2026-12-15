@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { MoveStep } from '@/lib/wasm';
-import { COLOR_MAP, FaceCode } from '@/lib/cube';
+import { COLOR_MAP, FaceCode, applyMoveToFaceletString } from '@/lib/cube';
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Volume2, Eye } from 'lucide-react';
 
 interface CubePlayer3DProps {
@@ -40,18 +40,32 @@ export default function CubePlayer3D({
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const isPlayingRef = useRef(false);
-  isPlayingRef.current = isPlaying;
-
   const currentStepRef = useRef(activeStepIndex);
-  currentStepRef.current = activeStepIndex;
-
   const speedRef = useRef(speed);
-  speedRef.current = speed;
-
   const movesRef = useRef(moves);
-  movesRef.current = moves;
-
   const isAnimatingRef = useRef(false);
+  const renderedStepRef = useRef<number>(activeStepIndex);
+  const initialFaceletRef = useRef<string>(initialFaceletString);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  useEffect(() => {
+    currentStepRef.current = activeStepIndex;
+  }, [activeStepIndex]);
+
+  useEffect(() => {
+    speedRef.current = speed;
+  }, [speed]);
+
+  useEffect(() => {
+    movesRef.current = moves;
+  }, [moves]);
+
+  useEffect(() => {
+    initialFaceletRef.current = initialFaceletString;
+  }, [initialFaceletString]);
 
   // Three.js instances
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -229,7 +243,8 @@ export default function CubePlayer3D({
     cubeGroupRef.current = cubeGroup;
 
     // Build initial cubies
-    setupCubeMeshes(initialFaceletString);
+    setupCubeMeshes(initialFaceletRef.current);
+    renderedStepRef.current = 0;
 
     // Resize handler
     const handleResize = () => {
@@ -309,7 +324,7 @@ export default function CubePlayer3D({
       dom.removeEventListener('wheel', onWheel);
       renderer.dispose();
     };
-  }, [setupCubeMeshes, initialFaceletString]);
+  }, [setupCubeMeshes]);
 
   // Execute a smooth 3D layer turn animation
   const animateTurn = useCallback((step: MoveStep, forward: boolean): Promise<void> => {
@@ -405,6 +420,7 @@ export default function CubePlayer3D({
     }
 
     const nextMove = movesRef.current[current];
+    renderedStepRef.current = current + 1;
     onStepChange(current + 1);
     await animateTurn(nextMove, true);
   }, [animateTurn, onStepChange]);
@@ -416,6 +432,7 @@ export default function CubePlayer3D({
     if (current <= 0) return;
 
     const prevMove = movesRef.current[current - 1];
+    renderedStepRef.current = current - 1;
     onStepChange(current - 1);
     await animateTurn(prevMove, false);
   }, [animateTurn, onStepChange]);
@@ -427,8 +444,6 @@ export default function CubePlayer3D({
 
     // Compute state at step k by applying moves
     let currentState = initialFaceletString;
-    const { applyMoveToFaceletString } = require('@/lib/cube');
-
     for (let i = 0; i < targetStep; i++) {
       if (movesRef.current[i]) {
         currentState = applyMoveToFaceletString(currentState, movesRef.current[i].notation);
@@ -436,8 +451,25 @@ export default function CubePlayer3D({
     }
 
     setupCubeMeshes(currentState);
+    renderedStepRef.current = targetStep;
     onStepChange(targetStep);
   }, [initialFaceletString, setupCubeMeshes, onStepChange]);
+
+  // Sync 3D cube when activeStepIndex or initialFaceletString changes externally (e.g. Timeline chip click)
+  useEffect(() => {
+    if (isAnimatingRef.current) return;
+    if (renderedStepRef.current === activeStepIndex && initialFaceletRef.current === initialFaceletString) {
+      return;
+    }
+    let currentState = initialFaceletString;
+    for (let i = 0; i < activeStepIndex; i++) {
+      if (moves[i]) {
+        currentState = applyMoveToFaceletString(currentState, moves[i].notation);
+      }
+    }
+    setupCubeMeshes(currentState);
+    renderedStepRef.current = activeStepIndex;
+  }, [activeStepIndex, initialFaceletString, moves, setupCubeMeshes]);
 
   // Autoplay loop
   useEffect(() => {

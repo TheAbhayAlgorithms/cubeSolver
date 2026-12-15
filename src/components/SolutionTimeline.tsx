@@ -68,7 +68,7 @@ export default function SolutionTimeline({
           <span className="flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-neutral-500" />
             <span>{solveTimeMs.toFixed(2)} ms</span>
-            <span className="text-[10px] text-neutral-400 bg-neutral-900 px-1 py-0.5 rounded">WASM</span>
+            <span className="text-[10px] text-neutral-400 bg-neutral-900 px-1 py-0.5 rounded">TS</span>
           </span>
         </div>
 

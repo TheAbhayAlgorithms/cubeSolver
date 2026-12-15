@@ -1,8 +1,0 @@
-cargo:rustc-check-cfg=cfg(elf)
-cargo:rustc-check-cfg=cfg(coff)
-cargo:rustc-check-cfg=cfg(mach_o)
-cargo:rustc-check-cfg=cfg(debug_mode)
-cargo:rustc-check-cfg=cfg(support_priority)
-cargo:rustc-check-cfg=cfg(cxa_thread_at_exit)
-cargo:rustc-check-cfg=cfg(pthread_thread_at_exit)
-cargo:rustc-check-cfg=cfg(coff_thread_at_exit)

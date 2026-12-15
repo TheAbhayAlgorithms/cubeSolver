@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:wasm": "cd cube_core && wasm-pack build --target web --release && cp pkg/cube_core* ../public/wasm/ && cp -r pkg/* ../src/wasm_pkg/",
     "start": "next start",
     "lint": "eslint"
   },

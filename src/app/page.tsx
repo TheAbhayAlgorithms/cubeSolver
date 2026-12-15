@@ -149,7 +149,7 @@ export default function Home() {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-3">
                   <span className="font-mono text-xs text-neutral-500">
-                    {isSolving ? 'Solving cube with Kociemba Two-Phase in WASM...' : 'No solution computed yet.'}
+                    {isSolving ? 'Solving cube with Kociemba Two-Phase...' : 'No solution computed yet.'}
                   </span>
                   <button
                     onClick={() => executeSolve(faceletString)}

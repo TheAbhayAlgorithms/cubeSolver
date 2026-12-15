@@ -103,25 +103,25 @@ export const DEMO_PRESETS: DemoPreset[] = [
     id: 'checkerboard',
     name: 'Checkerboard Pattern',
     description: 'Classic 6-move pattern (R2 L2 U2 D2 F2 B2)',
-    faceletString: 'UDUDUDUDURLRLRLRLRFBFBFBFBDUDUDUDUDLRLRLRLRLBFBFBFBFB',
+    faceletString: 'UDUDUDUDURLRLRLRLRFBFBFBFBFDUDUDUDUDLRLRLRLRLBFBFBFBFB',
   },
   {
     id: 't-perm',
     name: 'T-Perm Scramble',
     description: '14 moves standard PLL scramble (R U R\' U\' R\' F R2 U\' R\' U\' R U R\' F\')',
-    faceletString: 'UUUUUURRRURRFRFFFFRFFUUFUFFDDDDDDDDDBLLLLLLLLBBBBBBBBB',
+    faceletString: 'UUUUUUUUUBLFRRRRRRFFRFFFFFFDDDDDDDDDLRLLLLLLLRBBBBBBBB',
   },
   {
     id: 'superflip',
     name: 'Superflip (20 moves)',
     description: 'Deepest distance-20 position: all 12 edges flipped',
-    faceletString: 'UBULURUFURBRBRFRBRFUFLFRFDFDFDLDRDUBULBLBLFLBDBRBLBDBD',
+    faceletString: 'UBULURUFURURFRBRDRFUFLFRFDFDFDLDRDBDLULBLFLDLBUBRBLBDB',
   },
   {
     id: 'cube-in-cube',
     name: 'Cube in a Cube',
     description: 'Aesthetic 2x2 nested pattern inside 3x3',
-    faceletString: 'FFFFUFUUURRRBRBRRRUUUFFFFFURRRDDDDDDLLLFLFLLLDDDBBBBBB',
+    faceletString: 'FFFFUUFUURRURRUUUURFFRFFRRRBBBDDBDDBDDDLLDLLDLLLLBBLBB',
   },
 ];
 
@@ -165,8 +165,8 @@ export function kociembaToCapturedFaces(kociemba: string): FaceCode[][] {
 }
 
 /**
- * Helper to simulate a single move on a 54-char Kociemba state string in JS.
- * Used for instant step preview without WASM roundtrip.
+ * Helper to simulate a single move on a 54-char Kociemba state string in TS.
+ * Used for instant step preview and jump-to-step state reconstruction.
  */
 export function applyMoveToFaceletString(state: string, move: string): string {
   const arr = state.split('');
