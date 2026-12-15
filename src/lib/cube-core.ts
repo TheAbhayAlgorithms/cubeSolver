@@ -792,28 +792,26 @@ function getUDSlice(c: CubieCube): number {
       s += cnk(11 - j, k - 1);
     }
   }
-  return s;
+  return 494 - s;
 }
 
 function setUDSlice(c: CubieCube, slice: number): void {
+  let inv = 494 - slice;
   let k = 4;
-  let x = 0;
+  let sx = 0;
+  let ox = 0;
   const sliceEdges = [8, 9, 10, 11];
   const otherEdges = [0, 1, 2, 3, 4, 5, 6, 7];
-  c.ep.fill(-1);
 
   for (let j = 0; j < 12; j++) {
-    if (k > 0 && slice - cnk(11 - j, k - 1) >= 0) {
-      slice -= cnk(11 - j, k - 1);
+    if (k > 0 && inv >= cnk(11 - j, k - 1)) {
+      inv -= cnk(11 - j, k - 1);
+      c.ep[j] = otherEdges[ox++];
+    } else if (k > 0) {
+      c.ep[j] = sliceEdges[sx++];
       k--;
     } else {
-      c.ep[j] = sliceEdges[x++];
-    }
-  }
-  x = 0;
-  for (let j = 0; j < 12; j++) {
-    if (c.ep[j] === -1) {
-      c.ep[j] = otherEdges[x++];
+      c.ep[j] = otherEdges[ox++];
     }
   }
 }
@@ -904,6 +902,7 @@ function buildPruningTable(
 
   // BFS by depth
   while (done < total) {
+    let added = 0;
     for (let i = 0; i < total; i++) {
       if (prun[i] === depth) {
         const c1 = Math.floor(i / n2);
@@ -915,10 +914,12 @@ function buildPruningTable(
           if (prun[next] === 255) {
             prun[next] = depth + 1;
             done++;
+            added++;
           }
         }
       }
     }
+    if (added === 0) break;
     depth++;
   }
 
